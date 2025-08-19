@@ -1,0 +1,452 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; -webkit-text-stroke: #000000}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; -webkit-text-stroke: #000000; min-height: 16.0px}
+    span.s1 {font-kerning: none}
+    span.s2 {font: 13.0px Courier; font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">Save this as </span><span class="s2">joy-of-ethics.html</span><span class="s1">, then double-click to open in any browser. Students can spin, edit the list, and it all works offline.</span></p>
+<p class="p2"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p2"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p2"><span class="s1">&lt;head&gt;</span></p>
+<p class="p2"><span class="s1">&lt;meta charset="utf-8" /&gt;</span></p>
+<p class="p2"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</span></p>
+<p class="p2"><span class="s1">&lt;title&gt;The Joy of Ethics — Spinner&lt;/title&gt;</span></p>
+<p class="p2"><span class="s1">&lt;meta name="description" content="A playful, accessible spinner for everyday ethical scenarios with Make Happen lenses." /&gt;</span></p>
+<p class="p2"><span class="s1">&lt;style&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>:root{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>--bg:#0f172a;<span class="Apple-converted-space">          </span>/* slate-900 */</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>--card:#111827;<span class="Apple-converted-space">        </span>/* gray-900 */</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>--ink:#e5e7eb; <span class="Apple-converted-space">        </span>/* gray-200 */</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>--muted:#94a3b8; <span class="Apple-converted-space">      </span>/* slate-400 */</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>--accent:#22d3ee;<span class="Apple-converted-space">      </span>/* cyan-400 */</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>@media (prefers-color-scheme: light){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>:root{ --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#06b6d4; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>*{ box-sizing:border-box }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>html,body{ height:100% }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>body{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>"Liberation Sans", sans-serif;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>background: radial-gradient(1000px 800px at 15% -10%, #1e293b, transparent),</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>radial-gradient(900px 900px at 120% 0%, #0b1020, transparent),</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>var(--bg);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>color:var(--ink);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>line-height:1.4;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.wrap{ display:grid; gap:1rem; grid-template-columns: 1fr; min-height:100%;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">         </span>padding:clamp(12px,2vw,24px); }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>@media (min-width: 980px){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>.wrap{ grid-template-columns: 560px 1fr; align-items:start; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.card{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>background:color-mix(in hsl, var(--card) 85%, transparent);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>border:1px solid color-mix(in hsl, var(--ink) 15%, transparent);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>border-radius:16px; padding:clamp(12px,2vw,18px); box-shadow: 0 8px 28px rgba(0,0,0,.25);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>h1{ margin:.25rem 0 0; font-size:clamp(22px,4vw,32px); letter-spacing:.2px }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.sub{ color:var(--muted); margin:.25rem 0 1rem; font-size:.95rem }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.controls{ display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0 1rem }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>button{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>appearance:none; border:1px solid color-mix(in hsl, var(--ink) 20%, transparent);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>background: linear-gradient(180deg, color-mix(in hsl, var(--card) 70%, transparent), color-mix(in hsl, #000 35%, transparent));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>color:var(--ink); border-radius:12px; padding:.7rem 1rem; font-weight:600; cursor:pointer;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>box-shadow: 0 2px 0 rgba(255,255,255,.04) inset, 0 8px 18px rgba(0,0,0,.2);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>button:hover{ outline:1px solid var(--accent) }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>button.primary{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>background: linear-gradient(180deg, var(--accent), color-mix(in hsl, var(--accent) 70%, #000));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>color:#05262c; border-color: transparent;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.grid{ display:grid; gap:1rem }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>@media (min-width: 980px){ .grid{ grid-template-columns: 1fr 1fr } }</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>/* Wheel */</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.wheelBox{ position:relative; aspect-ratio:1/1; width:min(92vw, 520px); margin:0 auto }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>canvas{ width:100%; height:100%; display:block; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.pointer{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>position:absolute; left:50%; top:-8px; transform:translateX(-50%);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>width:0; height:0; border-left:16px solid transparent; border-right:16px solid transparent;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>border-bottom:22px solid var(--accent); filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.announce{ position:absolute; inset:auto 0 8px 0; text-align:center; font-size:.85rem; color:var(--muted) }</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>/* Result &amp; Lenses */</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.result{ font-size:1.05rem; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.scenario{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>border-left:4px solid var(--accent); padding:.75rem 1rem; background:color-mix(in hsl, var(--card) 88%, transparent);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>border-radius:10px; margin:.5rem 0 1rem;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.lenses{ display:grid; gap:.6rem; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.lens{ padding:.65rem .8rem; border-radius:12px; background:color-mix(in hsl, var(--card) 85%, transparent);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">         </span>border:1px dashed color-mix(in hsl, var(--ink) 20%, transparent) }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.lens h4{ margin:.1rem 0 .35rem; font-size:.95rem; color:var(--muted) }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.lens p, .lens ul{ margin:0; font-size:.92rem }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.tags{ display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.5rem }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.tag{ font-size:.75rem; color:#071a1d; background: var(--accent); padding:.25rem .5rem; border-radius:999px; font-weight:700 }</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>/* Editor */</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>details{ border-radius:12px; border:1px solid color-mix(in hsl, var(--ink) 18%, transparent); padding:.5rem .9rem }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>details[open]{ background:color-mix(in hsl, var(--card) 85%, transparent) }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>summary{ cursor:pointer; font-weight:700; margin:.25rem 0 }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>textarea{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>width:100%; min-height:160px; resize:vertical; font: inherit; border-radius:10px; padding:.8rem;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>border:1px solid color-mix(in hsl, var(--ink) 20%, transparent); background:color-mix(in hsl, var(--card) 85%, transparent); color:var(--ink)</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.small{ font-size:.85rem; color:var(--muted) }</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>/* Accessibility helpers */</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.dyslexia-friendly :where(p, li, button, summary, textarea){ letter-spacing:.02em; word-spacing:.08em; line-height:1.6 }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.big-text { font-size:115% }</span></p>
+<p class="p2"><span class="s1">&lt;/style&gt;</span></p>
+<p class="p2"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p2"><span class="s1">&lt;body&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="wrap"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;section class="card" aria-labelledby="title"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h1 id="title"&gt;The Joy of Ethics — Spinner&lt;/h1&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p class="sub"&gt;Spin for a playful, everyday scenario. Then use the lens prompts to explore “what works” rather than “what’s the right answer”.&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="wheelBox" aria-live="polite"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="pointer" aria-hidden="true"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;canvas id="wheel" width="900" height="900" aria-label="Ethics spinner wheel"&gt;&lt;/canvas&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="announce" id="announce" aria-live="polite"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="controls" role="group" aria-label="Spinner controls"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="primary" id="spinBtn" aria-describedby="spinHint"&gt;🎡 Spin (Space)&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button id="shuffleBtn" title="Shuffle segment colours"&gt;🔀 Shuffle&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button id="resetBtn" title="Restore default scenarios"&gt;♻️ Reset&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button id="copyBtn" title="Copy scenario to clipboard"&gt;📋 Copy&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button id="a11yBtn" title="Toggle dyslexia-friendly text"&gt;🧠 Text+&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button id="bigBtn" title="Increase interface text size"&gt;🔎 Big text&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p id="spinHint" class="small"&gt;Tip: press &lt;kbd&gt;Space&lt;/kbd&gt; to spin. Pointer marks the winning slice at the top.&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="result" id="result"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="scenario" id="scenarioBox" tabindex="0" aria-live="polite"&gt;Spin to get a scenario…&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="lenses" id="lenses"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="lens"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h4&gt;Stakeholders &amp; Specificity&lt;/h4&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;ul&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;li&gt;Who’s directly affected? Who’s indirectly affected later?&lt;/li&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;li&gt;What facts do we know (closer to actuality), and what are our interpretations? (Be specific.)&lt;/li&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/ul&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="tags"&gt;&lt;span class="tag"&gt;Specificity&lt;/span&gt;&lt;span class="tag"&gt;Actuality&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="lens"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h4&gt;Options &amp; Possibility&lt;/h4&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;ul&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;li&gt;List 3 workable options (remember: &lt;em&gt;there’s no right way&lt;/em&gt;).&lt;/li&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;li&gt;What’s your &lt;strong&gt;One Thing&lt;/strong&gt; you can do now that makes everything else easier?&lt;/li&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/ul&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="tags"&gt;&lt;span class="tag"&gt;No Right Way&lt;/span&gt;&lt;span class="tag"&gt;One Thing&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="lens"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h4&gt;Being at Cause&lt;/h4&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;ul&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;li&gt;What can you choose or request? What’s in your circle of influence right now?&lt;/li&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;li&gt;Make one clear request (who / what / by when).&lt;/li&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/ul&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="tags"&gt;&lt;span class="tag"&gt;At Cause&lt;/span&gt;&lt;span class="tag"&gt;Requests&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="lens"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h4&gt;Discomfortable &amp; Integrity&lt;/h4&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;ul&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;li&gt;Where’s the productive discomfort here—and what would “walking the talk” look like?&lt;/li&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;li&gt;What will you publicly declare and by when?&lt;/li&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/ul&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="tags"&gt;&lt;span class="tag"&gt;Discomfortable&lt;/span&gt;&lt;span class="tag"&gt;Reliability&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;section class="card grid" aria-labelledby="editTitle"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h2 id="editTitle"&gt;Scenario List&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;details&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;summary&gt;View / edit scenarios&lt;/summary&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;One per line. Your edits are saved to this browser.&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;textarea id="editor" aria-label="Edit scenarios"&gt;&lt;/textarea&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="controls"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button id="saveBtn"&gt;💾 Save&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button id="exportBtn" title="Copy the list"&gt;📤 Copy list&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button id="importBtn" title="Paste from clipboard"&gt;📥 Paste &amp;amp; replace&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/details&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="small"&gt;Facilitator prompt: after each spin, invite a 90-second pair share → 3-minute group harvest → 1 sentence “I will…” declaration.&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Mini-facilitation cards&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="lens"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h4&gt;Rapid run&lt;/h4&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;1) Read scenario aloud. 2) 30s “what’s at stake?” 3) 60s options. 4) Pick your One Thing. 5) Make a request you can deliver within 24h.&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="lens"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h4&gt;Public commitment&lt;/h4&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;Each person posts a one-sentence declaration in chat / sticky wall. Start next round by checking one you kept—&lt;em&gt;walking the talk&lt;/em&gt;.&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="lens"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h4&gt;Neutral framing&lt;/h4&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;Strip judgemental terms from the scenario and restate only the facts before discussing “what works”.&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="small"&gt;Accessibility: press Space to spin; result is announced for screen readers. Use &lt;em&gt;Text+&lt;/em&gt; and &lt;em&gt;Big text&lt;/em&gt; if helpful.&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">&lt;script&gt;</span></p>
+<p class="p2"><span class="s1">/* ========= Defaults (your playful everyday list) ========= */</span></p>
+<p class="p2"><span class="s1">const defaultScenarios = [</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Borrowed Wi-Fi at a café while uploading client files",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Using a friend’s Netflix login in your edit suite",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Filming strangers in a park for B-roll",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Asking a barista to “be in shot for a second”",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Recording in a shop without asking the manager",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Shooting on a train and catching faces in the background",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Adding royalty-free music you found on a random blog",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Sampling a 3-second audio clip from a famous song",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Using an AI voice to read a script in a real person’s style",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Face-enhancing a portrait until it no longer looks like them",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Auto-colorizing archival photos then selling prints",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Posting a behind-the-scenes photo that shows private info on a whiteboard",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Sharing a touching story from a workshop without naming the person",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Quoting a participant then trimming their words to sound sharper",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Writing “consent given in DMs” and calling it a release form",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Using a single yes to cover all future uses",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Offering pizza instead of pay to volunteer performers",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Paying everyone the same flat fee regardless of role",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Letting a friend work for free to “build portfolio”",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Inviting your partner to be in your project while you direct them",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Reviewing a collaborator who is also your mentee",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Tagging a community as “vulnerable” in your funding pitch",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Using stock photos that reinforce clichés about a culture",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Designing a poster with only tiny fine print for risks",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Running a giveaway where only weekday daytime entries count",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Collecting email addresses at an event with a pre-ticked box",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Keeping participant data on your personal laptop with no password",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Sending a Mailchimp list to a collaborator “to make invites easier”",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Filming with a drone over a residential street on a sunny Sunday",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Recording kids playing at a fountain because the shot looks joyful",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Photographing a street performer and selling the image as a print",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Asking people to sign a release after you already shot the scene",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Using a free AI image that looks like a specific living artist’s style",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Translating testimonies with Google Translate and calling it accurate",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Auto-generating captions and not checking for errors",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Choosing single-use print materials because the deadline is tight",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Flying to a location for a one-hour shoot when a local crew exists",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Buying cheap plastic merch for your launch party",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Taking a free venue that is not wheelchair accessible",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Hosting an online screening with no live moderation",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Deleting negative comments that are polite but critical",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Letting a brand sponsor your event in exchange for creative control",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Placing an affiliate link in your “resources” without saying so",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Submitting to a festival that claims broad rights in the small print",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Entering a competition that requires exclusive ownership forever",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Crowdfunding with stretch goals you are not sure you can deliver",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Promising “exposure” to participants on a tiny private channel",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Reusing photos from a past project because “they’ll never know”",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Blurring a face instead of seeking consent because it is quicker",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Using a realistic AI headshot to stand in for a no-show participant",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Publishing a “making of” that reveals someone’s private struggle",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Sharing a “funny outtake” that could embarrass a collaborator",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Printing names on a wall and misspelling two of them",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Emailing a rough cut to a group thread and ignoring who is CC’d",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Letting your producer approve consent on behalf of participants",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Archiving raw audio that includes off-mic personal chats",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Offering a refund only if people ask within 24 hours",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Putting the most sensitive content at the very start of the screening",</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"Using “industry standard” as your only reason for a choice"</span></p>
+<p class="p2"><span class="s1">];</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">/* ========= State ========= */</span></p>
+<p class="p2"><span class="s1">let items = loadItems();</span></p>
+<p class="p2"><span class="s1">const canvas = document.getElementById('wheel');</span></p>
+<p class="p2"><span class="s1">const ctx = canvas.getContext('2d');</span></p>
+<p class="p2"><span class="s1">let size = canvas.width; // square</span></p>
+<p class="p2"><span class="s1">let spinning = false;</span></p>
+<p class="p2"><span class="s1">let angle = 0;</span></p>
+<p class="p2"><span class="s1">let spinVelocity = 0;</span></p>
+<p class="p2"><span class="s1">let colors = [];</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">/* ========= Utilities ========= */</span></p>
+<p class="p2"><span class="s1">function loadItems(){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>try{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const raw = localStorage.getItem('ethics-items');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if(!raw) return [...defaultScenarios];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const arr = JSON.parse(raw);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>return Array.isArray(arr) &amp;&amp; arr.length ? arr : [...defaultScenarios];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}catch(e){ return [...defaultScenarios]; }</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p2"><span class="s1">function saveItems(arr){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>localStorage.setItem('ethics-items', JSON.stringify(arr));</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p2"><span class="s1">function rand(min, max){ return Math.random()*(max-min)+min }</span></p>
+<p class="p2"><span class="s1">function shufflePalette(){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>colors = items.map((_,i)=&gt;{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const hue = (i * (360/items.length) + Math.random()*40) % 360;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>return `hsl(${hue}deg 80% 55%)`;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">/* ========= Drawing ========= */</span></p>
+<p class="p2"><span class="s1">function drawWheel(){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const n = items.length;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const arc = (Math.PI*2)/n;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>ctx.clearRect(0,0,size,size);</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>// shadow + slices</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>ctx.save();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>ctx.translate(size/2,size/2);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>ctx.rotate(angle);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>for(let i=0;i&lt;n;i++){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>ctx.beginPath();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>ctx.moveTo(0,0);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>ctx.arc(0,0,size*0.46, i*arc, (i+1)*arc);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>ctx.closePath();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>ctx.fillStyle = colors[i] || `hsl(${(i*360/n)|0} 70% 50%)`;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>ctx.fill();</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>// labels</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>ctx.save();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>ctx.rotate(i*arc + arc/2);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>ctx.textAlign = 'right';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>ctx.fillStyle = 'rgba(0,0,0,.72)';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>ctx.font = `${Math.max(12, size*0.025)}px system-ui, sans-serif`;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>wrapText(ctx, items[i], size*0.42, -6, size*0.16, Math.max(14, size*0.028));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>ctx.restore();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>// centre cap</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>ctx.beginPath();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>ctx.arc(0,0,size*0.07,0,Math.PI*2);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>ctx.fillStyle = 'rgba(0,0,0,.65)';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>ctx.fill();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>ctx.restore();</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p2"><span class="s1">function wrapText(ctx, text, x, y, maxWidth, lineHeight){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const words = text.split(' ');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>let line = '';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>let yy = y;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>for(let n=0;n&lt;words.length;n++){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const test = line + words[n] + ' ';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if(ctx.measureText(test).width &gt; maxWidth &amp;&amp; n&gt;0){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>ctx.fillText(line, x, yy);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>line = words[n] + ' ';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>yy += lineHeight;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>} else line = test;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>ctx.fillText(line, x, yy);</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">/* ========= Spin logic ========= */</span></p>
+<p class="p2"><span class="s1">const spinBtn = document.getElementById('spinBtn');</span></p>
+<p class="p2"><span class="s1">const announce = document.getElementById('announce');</span></p>
+<p class="p2"><span class="s1">const scenarioBox = document.getElementById('scenarioBox');</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">function spin(){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if(spinning || items.length===0) return;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>spinning = true;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>spinVelocity = rand(0.25, 0.38); // initial angular velocity</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const friction = rand(0.985, 0.992); // decay per frame</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>function animate(){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>angle += spinVelocity;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>spinVelocity *= friction;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>drawWheel();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if(spinVelocity &lt; 0.003){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>spinning = false;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>land();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>return;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>requestAnimationFrame(animate);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>requestAnimationFrame(animate);</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p2"><span class="s1">function land(){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const n = items.length;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const arc = (Math.PI*2)/n;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>let a = angle % (Math.PI*2);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>a = a &lt; 0 ? a + Math.PI*2 : a;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const idx = (n - Math.floor(((a + arc/2) % (Math.PI*2)) / arc)) % n;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>showResult(items[idx]);</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p2"><span class="s1">function showResult(text){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>scenarioBox.textContent = text;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>scenarioBox.focus();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>announce.textContent = "Selected: " + text;</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">/* ========= Editor ========= */</span></p>
+<p class="p2"><span class="s1">const editor = document.getElementById('editor');</span></p>
+<p class="p2"><span class="s1">function refreshEditor(){ editor.value = items.join('\n'); }</span></p>
+<p class="p2"><span class="s1">function readEditor(){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const arr = editor.value.split('\n').map(s=&gt;s.trim()).filter(Boolean);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if(arr.length){ items = arr; saveItems(items); shufflePalette(); drawWheel(); }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>else alert("Please keep at least one scenario.");</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p2"><span class="s1">document.getElementById('saveBtn').addEventListener('click', readEditor);</span></p>
+<p class="p2"><span class="s1">document.getElementById('exportBtn').addEventListener('click', ()=&gt;{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>navigator.clipboard.writeText(editor.value).then(()=&gt;toast("List copied"));</span></p>
+<p class="p2"><span class="s1">});</span></p>
+<p class="p2"><span class="s1">document.getElementById('importBtn').addEventListener('click', async ()=&gt;{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>try{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const t = await navigator.clipboard.readText();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if(t &amp;&amp; confirm("Replace current list with clipboard text?")){ editor.value = t; readEditor(); }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}catch(e){ alert("Clipboard permissions required."); }</span></p>
+<p class="p2"><span class="s1">});</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">/* ========= Buttons &amp; A11y ========= */</span></p>
+<p class="p2"><span class="s1">document.getElementById('shuffleBtn').addEventListener('click', ()=&gt;{ shufflePalette(); drawWheel(); });</span></p>
+<p class="p2"><span class="s1">document.getElementById('resetBtn').addEventListener('click', ()=&gt;{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if(confirm("Restore the default playful ethics scenarios?")){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>items = [...defaultScenarios]; saveItems(items); refreshEditor(); shufflePalette(); drawWheel();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>toast("Defaults restored");</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1">});</span></p>
+<p class="p2"><span class="s1">document.getElementById('copyBtn').addEventListener('click', ()=&gt;{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const text = scenarioBox.textContent?.trim();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if(text &amp;&amp; !/Spin to get/.test(text)){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>navigator.clipboard.writeText(text).then(()=&gt;toast("Scenario copied"));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1">});</span></p>
+<p class="p2"><span class="s1">document.getElementById('a11yBtn').addEventListener('click', ()=&gt;{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.body.classList.toggle('dyslexia-friendly');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>toast(document.body.classList.contains('dyslexia-friendly') ? "Dyslexia-friendly text on" : "Dyslexia-friendly text off");</span></p>
+<p class="p2"><span class="s1">});</span></p>
+<p class="p2"><span class="s1">document.getElementById('bigBtn').addEventListener('click', ()=&gt;{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.body.classList.toggle('big-text');</span></p>
+<p class="p2"><span class="s1">});</span></p>
+<p class="p2"><span class="s1">spinBtn.addEventListener('click', spin);</span></p>
+<p class="p2"><span class="s1">window.addEventListener('keydown', (e)=&gt;{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if(e.code==='Space'){ e.preventDefault(); spin(); }</span></p>
+<p class="p2"><span class="s1">});</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">/* ========= Toast (lightweight) ========= */</span></p>
+<p class="p2"><span class="s1">let toastTimer;</span></p>
+<p class="p2"><span class="s1">function toast(msg){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>announce.textContent = msg;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>clearTimeout(toastTimer);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>toastTimer = setTimeout(()=&gt;announce.textContent='', 1600);</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">/* ========= Init ========= */</span></p>
+<p class="p2"><span class="s1">function init(){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>refreshEditor();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>shufflePalette();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>drawWheel();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>scenarioBox.textContent = "Spin to get a scenario…";</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p2"><span class="s1">init();</span></p>
+<p class="p2"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p2"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
